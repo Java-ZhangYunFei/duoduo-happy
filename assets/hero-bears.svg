@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="540" viewBox="0 0 660 540" fill="none">
+  <defs>
+    <pattern id="gingham" width="42" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+      <rect width="42" height="42" fill="#FCE0E6"/>
+      <path d="M0 10.5H42M10.5 0V42" stroke="#F7B7C8" stroke-width="20" opacity=".65"/>
+      <path d="M0 31.5H42M31.5 0V42" stroke="#FFF6F5" stroke-width="1.5"/>
+    </pattern>
+    <filter id="paper" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="0" flood-color="#BE7B79" flood-opacity=".13"/>
+    </filter>
+    <g id="daisy">
+      <g fill="#FFFDF1" stroke="#70504D" stroke-width="1.7">
+        <ellipse cy="-10" rx="5" ry="9"/><ellipse cy="-10" rx="5" ry="9" transform="rotate(60)"/><ellipse cy="-10" rx="5" ry="9" transform="rotate(120)"/><ellipse cy="-10" rx="5" ry="9" transform="rotate(180)"/><ellipse cy="-10" rx="5" ry="9" transform="rotate(240)"/><ellipse cy="-10" rx="5" ry="9" transform="rotate(300)"/>
+      </g>
+      <circle r="6" fill="#F4CB68" stroke="#70504D" stroke-width="1.7"/>
+    </g>
+    <g id="heart" fill="#EF8CA4"><path d="M0 7C-19-5-15-20-5-17C-2-16 0-13 0-11C4-22 18-19 18-8C18-1 9 4 0 10Z"/></g>
+    <g id="spark" stroke="#B3846B" stroke-width="2.3" stroke-linecap="round"><path d="M0-9V9M-7 0H7"/></g>
+  </defs>
+  <ellipse cx="333" cy="458" rx="245" ry="27" fill="#DDA9A3" opacity=".16"/>
+  <g opacity=".95">
+    <use href="#heart" transform="translate(333 110) rotate(-7) scale(1.16)"/>
+    <use href="#heart" transform="translate(509 202) rotate(17) scale(.58)"/>
+    <use href="#heart" transform="translate(121 272) rotate(-19) scale(.58)"/>
+    <use href="#spark" transform="translate(147 109) rotate(7)"/>
+    <use href="#spark" transform="translate(527 318) rotate(12) scale(.7)"/>
+    <use href="#spark" transform="translate(460 91) rotate(-8) scale(.65)"/>
+    <circle cx="102" cy="191" r="4" fill="#E8AEAA"/>
+    <circle cx="547" cy="129" r="4" fill="#E8AEAA"/>
+    <circle cx="291" cy="74" r="3" fill="#E8AEAA"/>
+    <path d="M111 147Q96 139 108 128Q115 134 111 147Z" fill="#E5C3A0"/>
+    <path d="M545 260Q562 252 565 268Q552 273 545 260Z" fill="#E5C3A0"/>
+  </g>
+  <g filter="url(#paper)">
+    <path d="M144 369Q156 362 171 365L515 395Q530 396 537 409L563 452Q569 464 550 469L154 481Q137 480 130 469L103 422Q97 410 111 399Z" fill="url(#gingham)" stroke="#C68C8E" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M154 481L151 488M170 480L167 488M188 480L185 488M206 479L203 487M224 479L221 487M242 478L239 486M260 478L257 486M278 477L275 485M296 477L293 485M314 476L311 484M332 476L329 484M350 475L347 483M368 475L365 483M386 474L383 482M404 474L401 482M422 473L419 481M440 473L437 481M458 472L455 480M476 472L473 480M494 471L491 479M512 471L509 479M530 470L527 478" stroke="#CE939B" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <!-- 一二的身体和脚掌 -->
+  <g stroke="#684B43" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M176 286C154 312 145 350 153 383C160 416 183 427 218 428C254 431 294 425 304 402C316 376 304 320 282 293Z" fill="#FFFBEB"/>
+    <ellipse cx="225" cy="366" rx="45" ry="44" fill="#FFF4DF" stroke="none"/>
+    <path d="M167 382C147 379 133 386 135 402C137 419 161 429 182 421C201 413 192 390 179 385" fill="#FFFBEB"/>
+    <path d="M262 392C248 397 244 416 260 425C276 435 302 426 307 412C312 394 288 383 274 389" fill="#FFFBEB"/>
+    <path d="M174 316C159 322 153 342 161 354C168 365 180 361 189 351" fill="#FFFBEB"/>
+    <path d="M152 398L156 402M164 395L168 400M284 408L282 413M295 408L293 413" stroke-width="2.5"/>
+  </g>
+  <!-- 布布的身体和脚掌 -->
+  <g stroke="#684B43" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M364 291C342 319 328 360 340 397C350 428 382 433 418 432C449 433 484 425 487 397C489 370 472 318 453 295Z" fill="#BE9277"/>
+    <ellipse cx="414" cy="370" rx="43" ry="43" fill="#D4AD8F" stroke="none"/>
+    <path d="M366 395C351 385 329 391 329 406C330 425 353 436 373 429C390 423 384 405 375 400" fill="#BE9277"/>
+    <path d="M455 394C442 403 442 420 458 427C477 435 501 424 500 409C499 393 474 385 463 390" fill="#BE9277"/>
+    <path d="M465 319C481 328 483 347 476 356C467 367 455 358 451 348" fill="#BE9277"/>
+    <path d="M345 409L346 415M356 410L357 416M476 403L473 408M486 406L483 411" stroke-width="2.5"/>
+  </g>
+  <!-- 微微靠在一起的脸颊 -->
+  <g transform="rotate(-8 232 225)" stroke="#684B43" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M162 169C144 166 137 153 141 140C145 126 164 124 177 132C189 139 190 151 186 161" fill="#FFFBEB"/>
+    <path d="M280 157C277 145 285 131 299 131C314 131 322 146 316 158C312 166 304 170 296 169" fill="#FFFBEB"/>
+    <path d="M160 169C174 143 207 139 236 141C271 139 300 150 311 178C324 207 324 239 309 267C294 296 259 307 224 305C191 306 158 291 148 264C136 233 142 192 160 169Z" fill="#FFFBEB"/>
+    <path d="M156 146Q162 142 168 147M293 145Q299 142 304 149" stroke="#EBC1B1" stroke-width="5"/>
+    <ellipse cx="181" cy="249" rx="18" ry="9" fill="#F3ADB3" stroke="none" opacity=".9"/>
+    <ellipse cx="284" cy="248" rx="17" ry="9" fill="#F3ADB3" stroke="none" opacity=".9"/>
+    <ellipse cx="211" cy="229" rx="5" ry="6" fill="#684B43" stroke="none"/>
+    <ellipse cx="260" cy="229" rx="5" ry="6" fill="#684B43" stroke="none"/>
+    <path d="M231 241Q236 238 241 241L236 246Z" fill="#684B43" stroke-width="2"/>
+    <path d="M236 246V251M236 251Q230 258 225 252M236 251Q242 257 247 251" stroke-width="2.8"/>
+    <path d="M182 252L184 256M190 252L191 256M278 251L280 255M286 250L288 254" stroke="#DC8294" stroke-width="1.5"/>
+  </g>
+  <g transform="rotate(9 414 228)" stroke="#684B43" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M351 170C336 170 327 159 330 146C333 131 349 126 362 133C373 140 373 153 368 163" fill="#BE9277"/>
+    <path d="M468 162C463 149 469 135 482 133C499 130 509 145 504 159C500 170 490 174 480 172" fill="#BE9277"/>
+    <path d="M349 172C363 149 390 143 419 145C450 145 481 155 493 181C505 206 508 241 493 268C478 295 447 309 412 307C380 309 347 296 335 270C322 244 331 197 349 172Z" fill="#BE9277"/>
+    <path d="M342 147Q349 142 355 148M480 147Q487 143 493 150" stroke="#D4AD8F" stroke-width="5"/>
+    <ellipse cx="365" cy="251" rx="17" ry="9" fill="#EFA1A0" stroke="none" opacity=".9"/>
+    <ellipse cx="467" cy="249" rx="17" ry="9" fill="#EFA1A0" stroke="none" opacity=".9"/>
+    <path d="M390 231Q395 224 401 231M437 231Q443 225 448 231" stroke-width="3.5"/>
+    <path d="M414 242Q419 239 424 242L419 247Z" fill="#684B43" stroke-width="2"/>
+    <path d="M419 247V251M419 251Q413 258 408 252M419 251Q425 257 430 251" stroke-width="2.8"/>
+    <path d="M359 253L361 257M367 252L369 256M461 251L463 255M469 251L471 255" stroke="#CE7D83" stroke-width="1.5"/>
+    <path d="M459 166C449 158 448 146 454 143C460 139 470 146 474 154C477 146 488 141 492 146C496 151 491 162 479 166" fill="#EE91AC" stroke-width="2.5"/>
+    <circle cx="475" cy="164" r="5" fill="#F9B6CB" stroke-width="2.5"/>
+  </g>
+  <!-- 牵住的小手和一颗糖果色爱心 -->
+  <g stroke="#684B43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M279 320C294 310 311 314 328 329C335 335 337 344 330 350C323 357 314 351 309 348L287 338" fill="#FFFBEB"/>
+    <path d="M369 321C353 312 341 316 326 332C319 339 320 347 327 351C334 356 341 350 348 347L365 337" fill="#BE9277"/>
+    <path d="M327 318C310 308 305 293 315 287C322 283 330 287 333 295C338 285 348 285 353 292C362 306 338 319 333 323Z" fill="#EF94AD" stroke-width="2.5"/>
+  </g>
+  <!-- 野餐的小点心 -->
+  <g transform="translate(110 361) rotate(-11)" stroke="#775749" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-12-27H20L16 16Q4 23-8 16Z" fill="#F5D9B1"/>
+    <path d="M-10-9H18L16 16Q4 23-8 16Z" fill="#CF9C79"/>
+    <path d="M-15-27Q-15-33-9-33H18Q24-33 24-27V-23H-15Z" fill="#FFF7E6"/>
+    <path d="M7-29L13-58H27" fill="none" stroke="#D78E9D" stroke-width="4"/>
+    <circle cx="-2" cy="9" r="2.8" fill="#684B43" stroke="none"/><circle cx="8" cy="12" r="2.8" fill="#684B43" stroke="none"/><circle cx="9" cy="3" r="2.8" fill="#684B43" stroke="none"/>
+    <path d="M-7-18L-5-4M-2-19L-1-13" stroke="#FFF8E8" stroke-width="2" opacity=".8"/>
+  </g>
+  <g transform="translate(526 407) rotate(13)" stroke="#775749" stroke-width="2.3" stroke-linejoin="round">
+    <path d="M-18-8C-22 2-9 24 0 26C10 22 23 2 19-8C15-20-12-20-18-8Z" fill="#ED91A1"/>
+    <path d="M-14-15L-5-11L-2-23L4-12L15-18L12-7L0-10L-9-5Z" fill="#A5B88D"/>
+    <path d="M-10 1L-8 5M3-1L4 3M12 5L10 9M0 12L2 16" stroke="#FFF5DA" stroke-width="2.7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(157 451) rotate(-13)"><use href="#daisy"/></g>
+  <g transform="translate(542 360) rotate(18)"><path d="M0 0Q-7 25-4 39" stroke="#98A67E" stroke-width="3" stroke-linecap="round"/><path d="M-6 26Q-23 19-19 13Q-8 12-6 26Z" fill="#B0BF95"/><use href="#daisy"/></g>
+  <g transform="translate(480 461) rotate(10) scale(.6)"><use href="#daisy"/></g>
+</svg>
