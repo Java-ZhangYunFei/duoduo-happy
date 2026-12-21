@@ -10,7 +10,7 @@ async (page) => {
   await page.reload();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('img').evaluateAll(images => Promise.all(images.map(image => { image.loading = 'eager'; return image.decode(); })));
-  check(await page.title() === '多多的小宇宙 · 一二布布的快乐营业中', '中文页面标题');
+  check(await page.title() === '梓燕的小宇宙 · 一二布布的快乐营业中', '中文页面标题');
   check(await page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0)), '本地插画全部加载');
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -39,7 +39,7 @@ async (page) => {
   check(errors.length === 0, '抽取过程中关闭弹窗无异常');
   await page.locator('#comfort-open').click();
   await page.getByRole('button', { name: '想被夸夸', exact: true }).click();
-  check((await page.locator('.comfort-message').textContent()).includes('王多多'), '按情绪领取不同的安慰');
+  check((await page.locator('.comfort-message').textContent()).includes('王梓燕'), '按情绪领取不同的安慰');
   await close();
   await page.locator('#memory-open').click();
   const cardInfo = await page.locator('.memory-card').evaluateAll(cards => cards.map((card, index) => ({ index, pair: card.dataset.pair })));
@@ -66,8 +66,8 @@ async (page) => {
   check((await page.locator('.moment-modal-text').textContent()).includes('第一口'), '小熊相册打开日常故事');
   await page.locator('#moment-keep').click();
   await page.locator('[data-color="lavender"]').click();
-  await page.locator('#card-message').fill('王多多的专属快乐');
-  check(await page.locator('#preview-message').textContent() === '王多多的专属快乐', '卡片心情实时预览');
+  await page.locator('#card-message').fill('王梓燕的专属快乐');
+  check(await page.locator('#preview-message').textContent() === '王梓燕的专属快乐', '卡片心情实时预览');
   check(await page.locator('#postcard-preview').evaluate(el => el.style.background === 'rgb(233, 227, 243)'), '卡片换色');
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#download-card').click();
@@ -89,7 +89,7 @@ async (page) => {
   check(await page.locator('#sound-toggle').getAttribute('aria-pressed') === 'false', '轻音乐重复开关');
   await page.reload();
   check(await page.locator('#collection-count').textContent() === '6 / 6', '刷新保留印章进度');
-  check(await page.locator('#card-message').inputValue() === '王多多的专属快乐', '刷新保留卡片心情');
+  check(await page.locator('#card-message').inputValue() === '王梓燕的专属快乐', '刷新保留卡片心情');
   check(await page.locator('body').evaluate(el => el.classList.contains('night')), '刷新保留晚安模式');
   await page.locator('#theme-toggle').click();
   await page.evaluate(() => { localStorage.removeItem('duoduo-little-world-v1'); });

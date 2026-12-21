@@ -9,7 +9,7 @@
   const validStamps = ['visit', 'hug', 'luck', 'memory', 'postcard', 'secret'];
   const stamps = new Set(Array.isArray(saved.stamps) ? saved.stamps.filter(id => validStamps.includes(id)) : []);
   let selectedColor = ['pink', 'cream', 'lavender', 'sage'].includes(saved.color) ? saved.color : 'pink';
-  let cardMessage = typeof saved.message === 'string' ? Array.from(saved.message).slice(0, 24).join('') : '今天也要可爱多多';
+  let cardMessage = typeof saved.message === 'string' ? Array.from(saved.message).slice(0, 24).join('') : '今天也要可爱梓燕';
   let isNight = saved.night === true;
   let dialogCleanup = () => {};
   let previousFocus;
@@ -112,7 +112,7 @@
   dialog.addEventListener('click', event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeDialog(); } });
   dialog.addEventListener('close', () => { dialogCleanup(); dialogCleanup = () => {}; document.body.append(canvas, $('#toast')); document.body.style.overflow = ''; if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true }); });
 
-  const bearLines = ['多多，今天也超可爱！', '烦恼放下，先抱一下 ♡', '布布说，快乐可以慢慢来。', '一二的肚肚，借你靠一靠。', '今日糖分已补充，嘀！', '捕捉到一只可爱的王多多！'];
+  const bearLines = ['梓燕，今天也超可爱！', '烦恼放下，先抱一下 ♡', '布布说，快乐可以慢慢来。', '一二的肚肚，借你靠一靠。', '今日糖分已补充，嘀！', '捕捉到一只可爱的王梓燕！'];
   $('#bear-hug').addEventListener('click', event => {
     const stage = event.currentTarget;
     hugCount++;
@@ -141,7 +141,7 @@
       ['☁', '理直气壮休息卡', '今天的电量用完也没关系。歇一歇，一二替你看着世界。'],
       ['☾', '美梦预约成功', '软软的枕头、暖暖的被子，还有一场只装甜的梦。'],
       ['♡', '小熊充电站', '把肩膀放松，把呼吸放慢。你已经做得很好啦。'],
-      ['✿', '慢一点也很好', '花有自己的花期，多多也有自己的节奏。不着急。']
+      ['✿', '慢一点也很好', '花有自己的花期，梓燕也有自己的节奏。不着急。']
     ],
     cloudy: [
       ['☂', '阴天专属抱抱', '不开心也可以来到这里。你不用解释，小熊会先抱住你。'],
@@ -190,11 +190,11 @@
   const comforts = {
     '有点累了': '来，靠一会儿。<br>今天不需要再努力证明什么。<br>你已经很好了，真的。',
     '不太开心': '不开心的时候，可以不笑。<br>布布把小肚肚借给你，<br>一二负责把难过慢慢揉开。',
-    '想被夸夸': '王多多，你的可爱是独一份的。<br>认真生活的你，偶尔迷糊的你，<br>每一种都值得被好好喜欢。',
+    '想被夸夸': '王梓燕，你的可爱是独一份的。<br>认真生活的你，偶尔迷糊的你，<br>每一种都值得被好好喜欢。',
     '就是想抱抱': '收到！超大份抱抱正在发货。<br>附赠一颗草莓味的小爱心，<br>有效期是永远哦。'
   };
   $('#comfort-open').addEventListener('click', () => {
-    openDialog('<div class="modal-eyebrow">A HUG FIXES A LITTLE</div><h2 id="dialog-title">多多，来这里抱一下</h2><img class="comfort-bears" src="assets/bears-love.svg" alt="给你一个小熊抱抱"><p class="modal-intro">今天的心情，可以放心交给小熊。</p><div class="comfort-options"></div><div class="comfort-message" aria-live="polite">今天想领取哪一种抱抱？<br>每一种心情，都会被好好接住。</div>');
+    openDialog('<div class="modal-eyebrow">A HUG FIXES A LITTLE</div><h2 id="dialog-title">梓燕，来这里抱一下</h2><img class="comfort-bears" src="assets/bears-love.svg" alt="给你一个小熊抱抱"><p class="modal-intro">今天的心情，可以放心交给小熊。</p><div class="comfort-options"></div><div class="comfort-message" aria-live="polite">今天想领取哪一种抱抱？<br>每一种心情，都会被好好接住。</div>');
     for (const [label, copy] of Object.entries(comforts)) {
       const button = document.createElement('button');
       button.textContent = label;
@@ -209,14 +209,14 @@
   });
 
   function openLetter() {
-    openDialog('<div class="modal-eyebrow">SOME WORDS, JUST FOR YOU</div><h2 id="dialog-title">一封软乎乎的信</h2><div class="letter-paper"><p class="letter-greeting">亲爱的多多，</p><p>如果今天过得开心，就把这份开心偷偷存起来。如果今天有一点点不开心，那就先在这里坐一会儿。</p><p>世界有时候转得很快，但你可以慢慢来。好好吃饭，认真睡觉，喜欢喜欢的东西，做让自己舒服的自己。</p><p>一二说，不用每天都闪闪发光。布布说，软乎乎、懒洋洋的你，也一样可爱。</p><p>愿你的日子，有小小的惊喜，有大大的拥抱，还有数不清的“今天真好”。</p><p class="letter-sign">一二 & 布布的快乐邮局 ♡</p></div><button class="letter-seal" aria-label="收好这封信">♡</button><small class="modal-footnote">点一下爱心，把温柔收进口袋。</small>');
+    openDialog('<div class="modal-eyebrow">SOME WORDS, JUST FOR YOU</div><h2 id="dialog-title">一封软乎乎的信</h2><div class="letter-paper"><p class="letter-greeting">亲爱的梓燕，</p><p>如果今天过得开心，就把这份开心偷偷存起来。如果今天有一点点不开心，那就先在这里坐一会儿。</p><p>世界有时候转得很快，但你可以慢慢来。好好吃饭，认真睡觉，喜欢喜欢的东西，做让自己舒服的自己。</p><p>一二说，不用每天都闪闪发光。布布说，软乎乎、懒洋洋的你，也一样可爱。</p><p>愿你的日子，有小小的惊喜，有大大的拥抱，还有数不清的“今天真好”。</p><p class="letter-sign">一二 & 布布的快乐邮局 ♡</p></div><button class="letter-seal" aria-label="收好这封信">♡</button><small class="modal-footnote">点一下爱心，把温柔收进口袋。</small>');
     $('.letter-seal').addEventListener('click', () => { celebrate(innerWidth / 2, innerHeight * .6, 30); toast('这份温柔，已经好好收下了 ♡'); playChime(); });
   }
   $('#hero-letter').addEventListener('click', openLetter);
   $('#floating-letter').addEventListener('click', openLetter);
   const momentCopy = {
     tea: ['奶茶要两杯，快乐要加倍', '第一口留给今天很棒的自己。<br>第二口，留给偶尔也会累的自己。<br>一二和布布说，今天的快乐不去冰。', 'assets/bears-tea.svg'],
-    sleep: ['今天的愿望，是睡个好觉', '把白天的小烦恼，都放到枕头外面。<br>一二替你数星星，布布替你关月亮。<br>晚安，多多。梦里也要甜甜的。', 'assets/bears-sleep.svg'],
+    sleep: ['今天的愿望，是睡个好觉', '把白天的小烦恼，都放到枕头外面。<br>一二替你数星星，布布替你关月亮。<br>晚安，梓燕。梦里也要甜甜的。', 'assets/bears-sleep.svg'],
     love: ['世界很大，抱抱刚刚好', '开心的时候抱一下，难过的时候也抱一下。<br>不需要理由，不需要预约。<br>小熊的拥抱，永远向你开放。', 'assets/bears-love.svg']
   };
   $$('.polaroid').forEach(button => button.addEventListener('click', () => {
@@ -228,7 +228,7 @@
     ['visit', '✦', '宇宙新居民', '来到这里'], ['hug', '♡', '抱抱收藏家', '和小熊抱一下'], ['luck', '✿', '好运召唤师', '抽一次好运'], ['memory', 'ᴥ', '默契满分', '配对全部小熊'], ['postcard', '✉', '快乐邮差', '保存一张小卡'], ['secret', '✧', '发现小秘密', '和星星多聊几句']
   ];
   $('#collection-open').addEventListener('click', () => {
-    openDialog('<div class="modal-eyebrow">MY LITTLE HAPPY COLLECTION</div><h2 id="dialog-title">多多的快乐收藏夹</h2><p class="modal-intro">每一枚，都是和小熊一起玩过的证明。</p><div class="stamp-grid"></div><small class="modal-footnote">印章会留在当前浏览器里，下次来还能接着收藏。</small>');
+    openDialog('<div class="modal-eyebrow">MY LITTLE HAPPY COLLECTION</div><h2 id="dialog-title">梓燕的快乐收藏夹</h2><p class="modal-intro">每一枚，都是和小熊一起玩过的证明。</p><div class="stamp-grid"></div><small class="modal-footnote">印章会留在当前浏览器里，下次来还能接着收藏。</small>');
     stampInfo.forEach(([id, symbol, title, hint]) => {
       const item = document.createElement('div');
       item.className = `stamp-item${stamps.has(id) ? ' unlocked' : ''}`;
@@ -251,9 +251,9 @@
   let starTaps = 0;
   function openSecret() {
     unlock('secret', true);
-    openDialog('<div class="modal-eyebrow">YOU FOUND THE SECRET!</div><h2 id="dialog-title">被你发现啦，王多多！</h2><div class="secret-message"><img src="assets/bears-sleep.svg" alt="云朵上的一二布布"><p>这里藏着一份小熊宇宙认证。</p><p><strong>王多多小朋友<br>荣获「宇宙超级无敌可爱」称号</strong></p><p>有效期从今天起，一直一直。<br>此称号无需努力，不可撤销，永久生效。</p></div><button class="button primary modal-main-button" id="secret-accept">本可爱收下啦 ♡</button>');
+    openDialog('<div class="modal-eyebrow">YOU FOUND THE SECRET!</div><h2 id="dialog-title">被你发现啦，王梓燕！</h2><div class="secret-message"><img src="assets/bears-sleep.svg" alt="云朵上的一二布布"><p>这里藏着一份小熊宇宙认证。</p><p><strong>王梓燕小朋友<br>荣获「宇宙超级无敌可爱」称号</strong></p><p>有效期从今天起，一直一直。<br>此称号无需努力，不可撤销，永久生效。</p></div><button class="button primary modal-main-button" id="secret-accept">本可爱收下啦 ♡</button>');
     celebrate();
-    $('#secret-accept').addEventListener('click', () => { closeDialog(); toast('宇宙已确认，你就是超级可爱的王多多 ✧'); });
+    $('#secret-accept').addEventListener('click', () => { closeDialog(); toast('宇宙已确认，你就是超级可爱的王梓燕 ✧'); });
   }
   $('#secret-star').addEventListener('click', () => {
     starTaps++;
@@ -360,7 +360,7 @@
       context.fillStyle = '#fffdf8';context.fillRect(0, 0, 900, 1160);
       context.fillStyle = palette[selectedColor].background;context.fillRect(26, 26, 848, 1108);
       context.strokeStyle = '#bd9a8e';context.lineWidth = 2;context.setLineDash([5, 5]);context.strokeRect(733, 69, 91, 112);context.setLineDash([]);
-      context.fillStyle = '#9e7c72';context.font = '18px sans-serif';context.textAlign = 'left';context.fillText('TO. 王多多', 80, 115);
+      context.fillStyle = '#9e7c72';context.font = '18px sans-serif';context.textAlign = 'left';context.fillText('TO. 王梓燕', 80, 115);
       context.font = '14px Georgia';context.textAlign = 'center';context.fillText('BUBU', 778, 98);context.font = '38px Georgia';context.fillText('♡', 778, 144);context.font = '10px sans-serif';context.fillText('LOVE POST', 778, 163);
       context.drawImage(art, 95, 176, 710, 577);
       context.fillStyle = '#61463f';context.font = '600 38px "Microsoft YaHei", sans-serif';
@@ -371,7 +371,7 @@
       context.fillStyle = '#a58177';context.font = '21px "Microsoft YaHei", sans-serif';context.fillText('一些小美好，正在奔向你。', 450, textBottom + 96);
       context.textAlign = 'left';context.font = '15px sans-serif';context.fillText('一二 & 布布的快乐邮局', 80, 1067);context.textAlign = 'right';context.fillText(cardDate, 820, 1067);
       const blob = await new Promise((resolve, reject) => output.toBlob(value => value ? resolve(value) : reject(new Error('无法生成图片')), 'image/png'));
-      const url = URL.createObjectURL(blob);const link = document.createElement('a');link.href = url;link.download = `王多多的快乐小卡-${cardDate}.png`;document.body.append(link);link.click();link.remove();setTimeout(() => URL.revokeObjectURL(url), 60000);
+      const url = URL.createObjectURL(blob);const link = document.createElement('a');link.href = url;link.download = `王梓燕的快乐小卡-${cardDate}.png`;document.body.append(link);link.click();link.remove();setTimeout(() => URL.revokeObjectURL(url), 60000);
       unlock('postcard');celebrate();toast('小卡片已生成，请查看浏览器下载 ♡');
       $('#save-hint').textContent = '若手机打开了图片，可长按图片保存到相册。';
     } catch { toast('小卡片生成失败，请再试一次。'); $('#save-hint').textContent = '可以换一个现代浏览器，或先截图收藏。'; }
