@@ -11,6 +11,23 @@
   let selectedColor = ['pink', 'cream', 'lavender', 'sage'].includes(saved.color) ? saved.color : 'pink';
   let cardMessage = typeof saved.message === 'string' ? Array.from(saved.message).slice(0, 24).join('') : '今天也要可爱梓燕';
   let isNight = saved.night === true;
+  const checkinNow = new Date();
+  const checkinDayKey = `${checkinNow.getFullYear()}-${String(checkinNow.getMonth() + 1).padStart(2, '0')}-${String(checkinNow.getDate()).padStart(2, '0')}`;
+  const moodInfo = {
+    sunny: { symbol: '☀', label: '晴天心情', message: '把这份甜甜的心情收好，今天的你自带一束光。' },
+    cloudy: { symbol: '☁', label: '慢悠悠心情', message: '慢一点也很好，布布陪你把今天过得软乎乎。' },
+    rainy: { symbol: '☂', label: '需要抱抱', message: '有点累也没关系，先照顾好自己，再去做下一件小事。' },
+    sparkly: { symbol: '✦', label: '闪闪发光', message: '能量已经装满啦，去完成一件让自己开心的事吧。' }
+  };
+  const missionSets = [
+    ['给自己倒一杯水', '伸个懒腰，深呼吸三次', '对镜子里的自己笑一下'],
+    ['整理桌面上的一小角', '给喜欢的人发一个可爱表情', '记下一件今天的开心事'],
+    ['抱抱自己十秒钟', '看一眼窗外的天空', '说出一句给自己的夸夸']
+  ];
+  const savedCheckin = saved.checkin?.date === checkinDayKey ? saved.checkin : {};
+  let checkinMood = moodInfo[savedCheckin.mood] ? savedCheckin.mood : '';
+  let missionSetIndex = Number.isInteger(savedCheckin.set) ? Math.abs(savedCheckin.set) % missionSets.length : (checkinNow.getDate() + checkinNow.getMonth()) % missionSets.length;
+  let missionDone = Array.isArray(savedCheckin.done) && savedCheckin.done.length === 3 ? savedCheckin.done.map(Boolean) : [false, false, false];
   let dialogCleanup = () => {};
   let previousFocus;
   let toastTimer;
@@ -26,7 +43,7 @@
   };
 
   function persist() {
-    try { localStorage.setItem(storeKey, JSON.stringify({ stamps: [...stamps], color: selectedColor, message: cardMessage, night: isNight })); } catch { /* 存储不可用时保留本次会话状态。 */ }
+    try { localStorage.setItem(storeKey, JSON.stringify({ stamps: [...stamps], color: selectedColor, message: cardMessage, night: isNight, checkin: { date: checkinDayKey, mood: checkinMood, set: missionSetIndex, done: missionDone } })); } catch { /* 存储不可用时保留本次会话状态。 */ }
   }
   function toast(message) {
     clearTimeout(toastTimer);
@@ -224,6 +241,74 @@
     openDialog(`<div class="modal-eyebrow">A PAGE FROM OUR LITTLE DIARY</div><h2 id="dialog-title">${title}</h2><img class="moment-modal-image" src="${image}" alt="一二布布的甜甜日常"><p class="moment-modal-text">${copy}</p><button class="button primary modal-main-button" id="moment-keep">收下这一刻 ♡</button>`);
     $('#moment-keep').addEventListener('click', () => { closeDialog(); toast('这一刻的可爱，已经装进口袋啦。'); playChime(); });
   }));
+
+  // 今日状态只写入浏览器本地，换一天会自动开始一组新的小任务。
+  $('#checkin-date').textContent = `${checkinNow.getMonth() + 1} 月 ${checkinNow.getDate()} 日`;
+  function renderCheckinMood() {
+    const orb = $('#mood-orb');
+    const symbol = $('#mood-orb-symbol');
+    const label = $('#mood-orb-label');
+    const message = $('#checkin-message');
+    const info = moodInfo[checkinMood];
+    orb.dataset.mood = checkinMood || 'unset';
+    symbol.textContent = info?.symbol || '?';
+    label.textContent = info?.label || '等待你的天气';
+    message.textContent = info?.message || '先选一朵今天的心情云，小熊会认真记住。';
+    $$('.mood-choice').forEach(button => {
+      const selected = button.dataset.checkinMood === checkinMood;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  }
+  function renderMissions() {
+    const list = $('#mission-list');
+    const tasks = missionSets[missionSetIndex];
+    list.replaceChildren();
+    tasks.forEach((task, index) => {
+      const done = missionDone[index];
+      const button = document.createElement('button');
+      button.className = `mission-item${done ? ' done' : ''}`;
+      button.type = 'button';
+      button.dataset.missionIndex = String(index);
+      button.setAttribute('aria-pressed', String(done));
+      button.innerHTML = `<span class="mission-check" aria-hidden="true">${done ? '✓' : ''}</span><span>${task}</span><b>${done ? '完成啦' : '去完成'}</b>`;
+      button.addEventListener('click', () => {
+        missionDone[index] = !missionDone[index];
+        persist();
+        renderMissions();
+        const completed = missionDone.filter(Boolean).length;
+        if (completed === 3) {
+          celebrate(innerWidth / 2, innerHeight * .38, 28);
+          toast('三件小事都完成啦，今天的你值得一朵大红花 ✿');
+        } else if (missionDone[index]) {
+          celebrate(innerWidth / 2, innerHeight * .5, 10);
+          toast('做得好，小小的完成也很了不起 ♡');
+        }
+      });
+      list.append(button);
+    });
+    const completed = missionDone.filter(Boolean).length;
+    $('#mission-progress-label').textContent = `${completed} / 3 完成`;
+    $('#mission-progress-bar').style.width = `${completed / 3 * 100}%`;
+    $('#checkin-note').textContent = completed === 3 ? '今日能量已充满，剩下的时间就尽情享受小确幸吧。' : '今天的状态只保存在当前浏览器里，明天来会有新的小任务。';
+  }
+  $$('.mood-choice').forEach(button => button.addEventListener('click', () => {
+    checkinMood = button.dataset.checkinMood;
+    persist();
+    renderCheckinMood();
+    celebrate(innerWidth / 2, innerHeight * .34, 14);
+    playChime();
+  }));
+  $('#mission-shuffle').addEventListener('click', () => {
+    missionSetIndex = (missionSetIndex + 1) % missionSets.length;
+    missionDone = [false, false, false];
+    persist();
+    renderMissions();
+    toast('新的一组温柔任务送达啦 ♡');
+  });
+  renderCheckinMood();
+  renderMissions();
+
   const stampInfo = [
     ['visit', '✦', '宇宙新居民', '来到这里'], ['hug', '♡', '抱抱收藏家', '和小熊抱一下'], ['luck', '✿', '好运召唤师', '抽一次好运'], ['memory', 'ᴥ', '默契满分', '配对全部小熊'], ['postcard', '✉', '快乐邮差', '保存一张小卡'], ['secret', '✧', '发现小秘密', '和星星多聊几句']
   ];
@@ -383,6 +468,6 @@
   const links = $$('.desktop-nav a');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) links.forEach(link => link.classList.toggle('active', link.hash === `#${entry.target.id}`)); }); }, { rootMargin: '-15% 0px -45% 0px' });
-    ['home', 'playground', 'moments'].forEach(id => observer.observe(document.getElementById(id)));
+    ['home', 'playground', 'checkin', 'moments'].forEach(id => observer.observe(document.getElementById(id)));
   }
 })();

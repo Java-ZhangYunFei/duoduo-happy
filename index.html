@@ -17,7 +17,7 @@
   <div class="page-grain" aria-hidden="true"></div>
   <header class="site-header wrap">
     <a class="brand" href="#home" aria-label="梓燕的小宇宙首页"><img src="assets/favicon.svg" width="43" height="43" alt=""><span>梓燕的小宇宙<small>DUODUO’S LITTLE WORLD</small></span></a>
-    <nav class="desktop-nav" aria-label="主导航"><a class="active" href="#home">宇宙入口</a><a href="#playground">快乐游乐场</a><a href="#moments">甜甜日常</a></nav>
+    <nav class="desktop-nav" aria-label="主导航"><a class="active" href="#home">宇宙入口</a><a href="#playground">快乐游乐场</a><a href="#checkin">今日状态</a><a href="#moments">甜甜日常</a></nav>
     <div class="header-tools"><button class="icon-button sound-button" id="sound-toggle" aria-label="开启轻音乐" aria-pressed="false"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">声音 OFF</span></button><button class="icon-button theme-button" id="theme-toggle" aria-label="切换晚安模式" aria-pressed="false">☾</button></div>
   </header>
 
@@ -67,6 +67,31 @@
         </article>
       </div>
       <div class="collection-strip"><span class="collection-icon" aria-hidden="true">✿</span><div><strong>偷偷收集一点快乐</strong><p>小宇宙里藏着 6 枚小印章，逛着逛着就遇见了。</p></div><button class="text-button" id="collection-open">我的收藏 <span id="collection-count">0 / 6</span> <span>↗</span></button></div>
+    </section>
+
+    <section class="checkin-section section-space wrap" id="checkin" aria-labelledby="checkin-title">
+      <div class="section-heading"><div><div class="eyebrow">YOUR LITTLE WEATHER REPORT</div><h2 id="checkin-title">今天的心情，<span>几分甜？</span> <i aria-hidden="true">☀</i></h2></div><p>给自己一个小小的回应。<br>再挑一件轻松的小事去完成。</p></div>
+      <div class="checkin-grid">
+        <article class="checkin-panel mood-panel">
+          <div class="panel-kicker">MOOD CHECK-IN · <span id="checkin-date">今日</span></div>
+          <div class="mood-orb" id="mood-orb" data-mood="unset"><span id="mood-orb-symbol" aria-hidden="true">?</span><small id="mood-orb-label">等待你的天气</small></div>
+          <div class="mood-choice-list" role="group" aria-label="选择今天的心情">
+            <button class="mood-choice" data-checkin-mood="sunny" aria-pressed="false"><span aria-hidden="true">☀</span><b>甜甜的</b><small>有光在身边</small></button>
+            <button class="mood-choice" data-checkin-mood="cloudy" aria-pressed="false"><span aria-hidden="true">☁</span><b>慢悠悠</b><small>想放松一下</small></button>
+            <button class="mood-choice" data-checkin-mood="rainy" aria-pressed="false"><span aria-hidden="true">☂</span><b>有点累</b><small>需要被接住</small></button>
+            <button class="mood-choice" data-checkin-mood="sparkly" aria-pressed="false"><span aria-hidden="true">✦</span><b>想发光</b><small>能量满满的</small></button>
+          </div>
+          <p class="checkin-message" id="checkin-message" aria-live="polite">先选一朵今天的心情云，小熊会认真记住。</p>
+        </article>
+        <article class="checkin-panel mission-panel">
+          <div class="panel-kicker">ONE TINY THING</div>
+          <div class="mission-heading"><div><h3>今天只做三件小事</h3><p>不追赶完美，完成一点点就值得夸夸。</p></div><span class="mission-badge" aria-hidden="true">♡</span></div>
+          <div class="mission-progress"><span id="mission-progress-label">0 / 3 完成</span><div aria-hidden="true"><i id="mission-progress-bar"></i></div></div>
+          <div class="mission-list" id="mission-list" aria-live="polite"></div>
+          <button class="text-button mission-shuffle" id="mission-shuffle">换一组温柔任务 <span>↻</span></button>
+        </article>
+      </div>
+      <p class="checkin-note" id="checkin-note">今天的状态只保存在当前浏览器里，明天来会有新的小任务。</p>
     </section>
 
     <section class="moments-section section-space" id="moments" aria-labelledby="moments-title"><div class="wrap">

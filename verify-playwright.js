@@ -17,6 +17,16 @@ async (page) => {
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px 无页面横向溢出`);
   }
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('#checkin').scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: '甜甜的', exact: true }).click();
+  check(await page.locator('.mood-choice.selected').getAttribute('data-checkin-mood') === 'sunny', '今日心情打卡并高亮选择');
+  await page.locator('.mission-item').first().click();
+  check(await page.locator('#mission-progress-label').textContent() === '1 / 3 完成', '完成一件今日小事更新进度');
+  await page.locator('#mission-shuffle').click();
+  check(await page.locator('#mission-progress-label').textContent() === '0 / 3 完成', '切换温柔任务重置进度');
+  await page.reload();
+  check(await page.locator('.mood-choice.selected').getAttribute('data-checkin-mood') === 'sunny', '刷新保留今日心情打卡');
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#bear-hug').click({ force: true });
   check(await page.locator('#bear-speech').evaluate(el => el.classList.contains('show')), '首页小熊回应点击');
   await page.locator('#hero-letter').click();
